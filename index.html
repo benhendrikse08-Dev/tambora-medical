@@ -187,6 +187,48 @@ h2{font-weight:700}
 .plain{margin:0}
 .plain img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:40% center;border-radius:12px}
 .plain figcaption{margin-top:14px;font-size:15px;font-weight:600;color:rgba(255,255,255,.85);padding-left:12px;border-left:3px solid #3CC489}
+/* waiting list pop-up */
+.cta-b{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:#fff;color:#0B5A3C;font:700 16px "Figtree","Helvetica Neue",Arial,sans-serif;cursor:pointer;transition:transform .2s}
+.cta-b:hover,.cta-b:focus-visible{transform:translateY(-2px);outline:2px solid #fff;outline-offset:3px}
+.wl{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.wl[hidden]{display:none}
+.wl-back{position:absolute;inset:0;background:rgba(6,42,29,.72);backdrop-filter:blur(4px);animation:wlFade .3s ease}
+.wl-box{position:relative;width:min(520px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:14px;padding:clamp(26px,4vw,40px);border-top:6px solid #1E9461;animation:wlUp .4s cubic-bezier(.2,.7,.2,1)}
+.wl-box h2{margin:8px 0}
+.wl-s{color:#2E3135;font-size:16px;margin-bottom:22px}
+.wl-x{position:absolute;top:14px;right:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #E2DED8;background:#fff;color:#0B1118;font:600 14px "Figtree","Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.wl-x:hover{border-color:#0B1118}
+.wl-f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.wl-f span{font-size:14px;font-weight:600;color:#0B1118}
+.wl-f input{font:16px "Figtree","Helvetica Neue",Arial,sans-serif;color:#0B1118;border:1px solid #CBD2DA;border-radius:8px;padding:12px 14px;min-height:48px;width:100%}
+.wl-f input:focus{outline:2px solid #3CC489;outline-offset:1px;border-color:#1E9461}
+.wl-f input.bad{border-color:#E5322B}
+.wl-msg{min-height:22px;font-size:15px;color:#1E9461;margin:2px 0 10px}
+.wl-msg.err{color:#C42A23}
+.wl-go{width:100%;justify-content:center;border:0;cursor:pointer}
+.wl-go:disabled{opacity:.6;cursor:default}
+.wl.done .wl-f,.wl.done .wl-go{display:none}
+html.wl-on,html.wl-on body{overflow:hidden}
+.wl{color-scheme:light}
+.wl-box{color:#0B1118}
+.wl-f input{background:#fff}
+.wl-box .kick{display:block;padding-right:84px}
+.wl-box h2{color:#0B1118}
+.wl-box .kick{color:#178553}
+.wl-go{margin-top:0;background:#1E9461;color:#fff;font-size:16px;letter-spacing:0;text-transform:none;border-radius:999px;min-height:52px}
+.wl-go:hover,.wl-go:focus-visible{background:#0B5A3C;outline:2px solid #3CC489;outline-offset:3px}
+@keyframes wlFade{from{opacity:0}}
+@keyframes wlUp{from{opacity:0;transform:translateY(20px)}}
+
+@media (max-width:860px){
+ .probs,.head2,.phases{grid-template-columns:minmax(0,1fr)}
+ .specs{grid-template-columns:minmax(0,1fr)}
+ .hero{background-position:58% 40%}
+ .hero::before{background:linear-gradient(0deg,rgba(10,20,38,.95) 0%,rgba(10,20,38,.78) 45%,rgba(10,20,38,.3) 75%,rgba(10,20,38,.4) 100%)}
+ .hero-in{margin-top:auto;margin-bottom:0}
+}
+@media (max-width:600px){.pw{font-size:12px;padding:7px 12px}.brand>span:last-child{display:none}.bar .w{align-items:flex-start}.bar svg{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body style="background:#0B1118">
@@ -287,8 +329,8 @@ h2{font-weight:700}
  </figure>
 
  <section class="loop">
-  <h2>Keep up to date with our plans to <span>speed up emergency medical care.</span></h2>
-  <a class="loop-btn" href="https://flytambora.com/#join">Join the community <span aria-hidden="true">→</span></a>
+  <h2>Bring <span>Tambora Medical</span> to your roads.</h2>
+  <button type="button" class="loop-btn cta-b" id="wl-open">Join the waiting list</button>
  </section>
 
  <footer class="end">
@@ -297,5 +339,54 @@ h2{font-weight:700}
  <p class="foot">© 2026 Tambora Technologies (Pty) Ltd · South Africa</p>
 </main>
 </div>
+<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wl-t" hidden>
+ <div class="wl-back" data-wl-close></div>
+ <div class="wl-box">
+  <button type="button" class="wl-x" data-wl-close>Close</button>
+  <span class="kick">Tambora Medical · 2027</span>
+  <h2 id="wl-t">Join the waiting list</h2>
+  <p class="wl-s">Tell us who you are and we’ll be in touch as Tambora Medical launches.</p>
+  <form id="wl-form" novalidate>
+   <label class="wl-f"><span>Company name</span><input id="wl-co" autocomplete="organization" maxlength="120" required></label>
+   <label class="wl-f"><span>Contact person</span><input id="wl-name" autocomplete="name" maxlength="80" required></label>
+   <label class="wl-f"><span>Email or phone number</span><input id="wl-contact" autocomplete="email" maxlength="120" required></label>
+   <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+   <button class="btn wl-go" type="submit">Submit</button>
+  </form>
+ </div>
+</div>
+<script>
+{
+ /* Where waiting-list entries go. Entries go to the "Tambora Medical waiting list" Google Form, the same way the
+    Sagwic and community sign-ups work. Until that form exists, WL_FORM is null and entries open an email to WL_EMAIL. */
+ const WL_FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSfGTMjWBgH00ODxvH-HgdR74VYgmiWLRo-GZQ42s31EsC1LUw/formResponse',co:'entry.52562430',name:'entry.1878240179',contact:'entry.628365308'}; /* Google Form: Tambora Medical waiting list */
+ const WL_EMAIL='hello@flytambora.com';
+ const wl=document.getElementById('wl'), root=document.documentElement, f=document.getElementById('wl-form'), msg=document.getElementById('wl-msg');
+ const $=id=>document.getElementById(id); let last=null;
+ function open(){last=document.activeElement;wl.hidden=false;root.classList.add('wl-on');setTimeout(()=>$('wl-co').focus(),300)}
+ function close(){wl.hidden=true;root.classList.remove('wl-on');last&&last.focus&&last.focus()}
+ $('wl-open').addEventListener('click',open);
+ wl.querySelectorAll('[data-wl-close]').forEach(b=>b.addEventListener('click',close));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!wl.hidden)close()});
+ function say(t,e){msg.textContent=t;msg.className='wl-msg'+(e?' err':'')}
+ f.addEventListener('submit',e=>{
+  e.preventDefault(); f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  const co=$('wl-co').value.trim(), name=$('wl-name').value.trim(), contact=$('wl-contact').value.trim();
+  if(!co){$('wl-co').classList.add('bad');$('wl-co').focus();return say('Please enter your company name.',1)}
+  if(!name){$('wl-name').classList.add('bad');$('wl-name').focus();return say('Please enter a contact person.',1)}
+  const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact), digits=contact.replace(/[^0-9+]/g,'');
+  if(!isMail&&!/^(\+?27|0)[1-8][0-9]{8}$/.test(digits)&&!/^\+[1-9][0-9]{7,14}$/.test(digits)){$('wl-contact').classList.add('bad');$('wl-contact').focus();return say('Please enter a valid email address or phone number.',1)}
+  const done=()=>{wl.classList.add('done');say('Thank you, '+name.split(' ')[0]+'. '+co+' is on the Tambora Medical waiting list.')};
+  if(WL_FORM){
+   const b=f.querySelector('.wl-go'); b.disabled=true; say('Sending…');
+   const d=new FormData(); d.append(WL_FORM.co,co); d.append(WL_FORM.name,name); d.append(WL_FORM.contact,contact);
+   fetch(WL_FORM.url,{method:'POST',mode:'no-cors',body:d}).then(done).catch(()=>{b.disabled=false;say('That didn’t go through. Check your connection and try again.',1)});
+  }else{
+   location.href='mailto:'+WL_EMAIL+'?subject='+encodeURIComponent('Tambora Medical waiting list: '+co)+'&body='+encodeURIComponent('Company: '+co+'\nContact person: '+name+'\nEmail or phone: '+contact);
+   done();
+  }
+ });
+}
+</script>
 </body>
 </html>
