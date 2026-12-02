@@ -357,8 +357,8 @@ html.wl-on,html.wl-on body{overflow:hidden}
 </div>
 <script>
 {
- /* Where waiting-list entries go. Entries go to the "Tambora Medical waiting list" Google Form, the same way the
-    Sagwic and community sign-ups work. Until that form exists, WL_FORM is null and entries open an email to WL_EMAIL. */
+ /* Where waiting-list entries go: the same "Tambora Security waiting list" Google Form the Security site uses.
+    The company is sent as "Medical: …" so these entries can be told apart in the sheet. */
  const WL_FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSfGTMjWBgH00ODxvH-HgdR74VYgmiWLRo-GZQ42s31EsC1LUw/formResponse',co:'entry.52562430',name:'entry.1878240179',contact:'entry.628365308'}; /* Google Form: Tambora Medical waiting list */
  const WL_EMAIL='hello@flytambora.com';
  const wl=document.getElementById('wl'), root=document.documentElement, f=document.getElementById('wl-form'), msg=document.getElementById('wl-msg');
@@ -379,7 +379,7 @@ html.wl-on,html.wl-on body{overflow:hidden}
   const done=()=>{wl.classList.add('done');say('Thank you, '+name.split(' ')[0]+'. '+co+' is on the Tambora Medical waiting list.')};
   if(WL_FORM){
    const b=f.querySelector('.wl-go'); b.disabled=true; say('Sending…');
-   const d=new FormData(); d.append(WL_FORM.co,co); d.append(WL_FORM.name,name); d.append(WL_FORM.contact,contact);
+   const d=new FormData(); d.append(WL_FORM.co,'Medical: '+co); d.append(WL_FORM.name,name); d.append(WL_FORM.contact,contact);
    fetch(WL_FORM.url,{method:'POST',mode:'no-cors',body:d}).then(done).catch(()=>{b.disabled=false;say('That didn’t go through. Check your connection and try again.',1)});
   }else{
    location.href='mailto:'+WL_EMAIL+'?subject='+encodeURIComponent('Tambora Medical waiting list: '+co)+'&body='+encodeURIComponent('Company: '+co+'\nContact person: '+name+'\nEmail or phone: '+contact);
